@@ -1,0 +1,118 @@
+{
+  "schema_version": "library.item/1.0.0",
+  "item_id": "wr-beef-shank-tomato",
+  "collection_id": "world-recipes",
+  "record_class": "practical-note",
+  "publication_ready": false,
+  "record_notice": "ORIGINAL PRACTICAL NOTE. No outside sources. Not cooked or tested here. No professional food-safety review. Not publication-ready.",
+  "name": {
+    "primary": "Tomato Beef Shank Stew",
+    "alt": [
+      "番茄炖牛腱"
+    ]
+  },
+  "region": {
+    "label": "Unattributed",
+    "cuisine_label": "Chinese home cooking",
+    "label_basis": "editorial-facet"
+  },
+  "summary": "Start from raw beef. Half the tomatoes cook down into the sauce and half go in late, still in pieces. A small non-pressure rice cooker handles a 500 g batch.",
+  "variants": [],
+  "ingredients": [
+    {
+      "item": "Thawed raw boneless beef shin",
+      "quantity": "800 g"
+    },
+    {
+      "item": "Ripe tomatoes and onion",
+      "quantity": "600 g and 150 g"
+    },
+    {
+      "item": "Vegetable oil and tomato paste",
+      "quantity": "15 mL and 20 g"
+    },
+    {
+      "item": "Hot water and salt",
+      "quantity": "about 700 mL and 5 g"
+    }
+  ],
+  "method": [
+    {
+      "step": 1,
+      "instruction": "Pick one cooker before you start, because the batch size follows from it. A heavy pot takes the full 800 g. A small non-pressure rice cooker takes 500 g: scale the list down to 500 g beef, 375 g tomatoes, 95 g onion, 10 mL oil, 12 g tomato paste, 3 g salt and about 400 mL hot water. That water is deliberately below a straight scaling of the 700 mL, because the second half of the tomatoes still has to fit in afterwards. Use a rice cooker only if its manual names a non-pressure soup or stew setting for meat."
+    },
+    {
+      "step": 2,
+      "instruction": "Wash and chop the tomatoes and dice the onion. On a separate board kept for raw meat, cut the beef into 4 cm chunks and pat them dry."
+    },
+    {
+      "step": 3,
+      "instruction": "Heat the oil in the heavy pot — or in a frying pan if the rice cooker is doing the stewing, because a rice cooker cannot brown meat. Over medium-high heat brown the beef in batches, about 8 minutes in all, and lift it out. Drop to medium heat, soften the onion for 3 minutes, then add the tomato paste and half the tomatoes and fry 4 minutes more, crushing them as they go."
+    },
+    {
+      "step": 4,
+      "instruction": "Small rice cooker: tip the browned beef, its juices and the tomato base straight into the bowl while they are hot, rather than letting them stand. Add 2 g of the salt and hot water just to cover. Meat, tomato and liquid together must sit between the bowl's minimum-liquid mark and its soup fill line, and must still leave room for the tomatoes to come; if they will not, cook less or move the batch to a pot. Never wedge the rice switch and never stew on Keep Warm."
+    },
+    {
+      "step": 5,
+      "instruction": "Small rice cooker: on the permitted soup setting, start counting 75 minutes only once the pot simmers steadily, which commonly takes 20 to 30 minutes from switch-on. If the program ends before the time is up, restart it where the manual allows repeated runs and otherwise finish the stew in a saucepan; move it to a saucepan promptly too if the simmer stops or the cooker drops to Keep Warm, because Keep Warm is not cooking. Add the remaining tomatoes, bring it back to a simmer and give it 15 to 45 minutes more, continuing in stretches of 10 minutes while the beef is still firm. Season with up to 1 g more salt. Unplug the cooker and let it cool before cleaning, then go to step 8."
+    },
+    {
+      "step": 6,
+      "instruction": "Heavy pot: return the beef and its juices, add hot water barely covering them and 3 g of the salt. Bring to the boil, cover, and simmer gently for 75 minutes, stirring the base occasionally and topping up with boiling water if it runs low."
+    },
+    {
+      "step": 7,
+      "instruction": "Heavy pot: add the remaining tomatoes and simmer 15 to 45 minutes more, continuing in stretches of 10 minutes while the beef is still tough. If the sauce is thin, finish it uncovered to reduce. Taste before adding up to 2 g more salt. Then go to step 8."
+    },
+    {
+      "step": 8,
+      "instruction": "Check every figure in this note against the food-safety authority published where you live before you cook, because this note cites none. Probe the thickest chunk, clear of the pot and of any bone, and look for at least 75°C; if it reads lower, keep cooking and probe again. Stewed shin passes 75°C well before it is tender, so this reading is a floor to clear rather than a sign that the stew is done."
+    },
+    {
+      "step": 9,
+      "instruction": "Cool it deliberately rather than leaving the pot to stand. Divide the stew between small shallow containers, cool them in an ice-water bath and refrigerate them without waiting for room temperature. Probing a centre, this note aims to fall from 60°C to 21°C within 2 hours and from there to 5°C within a further 4 hours, and to discard the batch if either stage is missed. Cooling and storage requirements differ between countries, so confirm these with your local food-safety authority. Hold at or below 5°C, eat within 2 days of cooking or freeze it promptly, and never leave the stew out overnight."
+    },
+    {
+      "step": 10,
+      "instruction": "Reheat only the portion you are about to eat, stirring it through and checking that its centre reaches 75°C. Reheat a portion once only, and do not return a reheated portion to the fridge."
+    }
+  ],
+  "yield_note": "4 servings from 800 g. Estimated prep 15 minutes and browning about 15 minutes, then 90 to 120 minutes of stewing — 75 minutes, then 15 to 45 more once the late tomatoes go in. Heating, cooling and chilling are extra. Small rice cooker: 2 to 3 servings from 500 g, the same 90 to 120 minutes counted from a steady simmer, with the browning done separately in a pan and roughly 20 to 30 minutes of heating before the timing starts. The prep, browning and heating figures are estimates, not measured times. Editorial measuring convention: tablespoon 20 mL; teaspoon 5 mL.",
+  "sources": [],
+  "source_state": "none-authored-here",
+  "provenance_note": "Written for this repository without outside sources. Quantities and times are untested starting points.",
+  "reviewed_at": "2026-12-14",
+  "record_version": "1.0.0",
+  "change_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "change": "Original beef shank cooking note.",
+      "supersedes": null
+    }
+  ],
+  "rights": {
+    "content_license": "Original practical notes authored for this repository; reusable under the repository's own terms once the owner sets them. No outside text, photograph or recipe page is reproduced.",
+    "license_review_state": "not-reviewed",
+    "image_rights_review_state": "no-images-in-record",
+    "images": []
+  },
+  "safety": {
+    "caveats": [
+      "Read the oil and tomato paste labels for allergens and for cross-contact warnings; neither is allergen-free by default.",
+      "A rice cooker is neither a pressure cooker nor a slow cooker. Follow its manual for what may be cooked in it, for minimum liquid and fill limits, and for unplugging and cooling it before cleaning.",
+      "Separate raw meat and its utensils from ready-to-eat food. Wash hands and clean surfaces. Check cooling, storage and reheating against your local food-safety authority.",
+      "Not kitchen-tested or professionally reviewed for food safety."
+    ],
+    "review_state": "not-reviewed"
+  },
+  "dish_type": "main",
+  "tags": [
+    "beef",
+    "beef-shank",
+    "beef-shin",
+    "tomato",
+    "practical-note"
+  ]
+}

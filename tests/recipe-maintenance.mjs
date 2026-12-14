@@ -17,7 +17,7 @@ const outDir = path.join(repoRoot, 'dist-test-recipe-maintenance');
 after(() => rmSync(outDir, { recursive: true, force: true }));
 
 test('the focused refresh versions only fifteen records and preserves their honesty gates', () => {
-  assert.equal(items.length, 28);
+  assert.equal(items.length, 31);
   assert.equal(revised.length, 15);
   for (const record of revised) {
     assert.equal(record.record_version, '1.0.1');
@@ -90,7 +90,7 @@ test('potato thickness, mince measurement and staged time discrepancies are expl
 
 test('original notes retain their class while removing unverified salmon thresholds and visual fallbacks', () => {
   const notes = items.filter((record) => record.record_class === 'practical-note');
-  assert.equal(notes.length, 8);
+  assert.equal(notes.length, 11);
   for (const record of notes) {
     assert.deepEqual(record.sources, []);
     assert.equal(record.source_state, 'none-authored-here');

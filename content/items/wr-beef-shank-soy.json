@@ -1,0 +1,122 @@
+{
+  "schema_version": "library.item/1.0.0",
+  "item_id": "wr-beef-shank-soy",
+  "collection_id": "world-recipes",
+  "record_class": "practical-note",
+  "publication_ready": false,
+  "record_notice": "ORIGINAL PRACTICAL NOTE. No outside sources. Not cooked or tested here. No professional food-safety review. Not publication-ready.",
+  "name": {
+    "primary": "Soy-Braised Beef Shank",
+    "alt": [
+      "卤牛腱子"
+    ]
+  },
+  "region": {
+    "label": "Unattributed",
+    "cuisine_label": "Chinese home cooking",
+    "label_basis": "editorial-facet"
+  },
+  "summary": "Pick a heavy pot or a pressure cooker for 1 kg, or a small non-pressure rice cooker for 500 g. Chill the braise before slicing, so the tendon shows through every slice.",
+  "variants": [],
+  "ingredients": [
+    {
+      "item": "Thawed raw boneless beef shin",
+      "quantity": "1 kg"
+    },
+    {
+      "item": "Water",
+      "quantity": "about 1.2 L to cover, plus separate blanching water"
+    },
+    {
+      "item": "Light and dark soy sauces",
+      "quantity": "80 mL and 15 mL"
+    },
+    {
+      "item": "Ginger and spring onion",
+      "quantity": "25 g and 30 g"
+    },
+    {
+      "item": "Star anise, cassia and rock sugar",
+      "quantity": "2 stars, 3 cm and 15 g"
+    }
+  ],
+  "method": [
+    {
+      "step": 1,
+      "instruction": "Pick one cooker before you start, because the batch size follows from it. A heavy pot or a pressure cooker takes the full 1 kg. A small non-pressure rice cooker takes 500 g only: halve the list to 500 g beef shin, 40 mL light soy, 7.5 mL dark soy, 12 g ginger, 15 g spring onion, 1 star anise, 1.5 cm cassia and 7 g rock sugar, and expect to need about 600 mL water to cover it, plus separate blanching water. A rice cooker is not a pressure cooker, so the small-cooker path has no pressure step and no shortened time."
+    },
+    {
+      "step": 2,
+      "instruction": "Blanch in an ordinary saucepan whichever cooker you chose. Split the shin along the grain into logs about 5 cm thick; for the rice cooker, cut the 500 g into 2 pieces short enough to lie flat below the bowl's soup fill line. Cover with cold water, bring to the boil, boil 3 minutes, then drain, rinse the meat and wash the pan."
+    },
+    {
+      "step": 3,
+      "instruction": "Small rice cooker: read the manual first and use only the non-pressure soup or stew setting it names for meat. Put the blanched meat and the halved seasonings in the bowl and add fresh water just to cover. Meat, seasonings and water together must sit between the bowl's minimum-liquid mark and its soup fill line, because the fill line counts the solids and not only the water. If 500 g will not fit below that line, cook less or move the whole batch to a pot. Never wedge or force the rice switch, and never use Keep Warm either to cook the braise or to hold it."
+    },
+    {
+      "step": 4,
+      "instruction": "Small rice cooker: start timing when small bubbles rise steadily, not at switch-on, which in a small cooker commonly takes 20 to 30 minutes and is not cooking time. Hold that bare simmer for 90 to 120 minutes. Many small cookers end a soup program before that is up: when it ends, restart the same program if the manual allows repeated runs, and otherwise tip everything into a saucepan and carry on over the hob. Do the same promptly if the simmer stops for any other reason or the cooker drops to Keep Warm, because Keep Warm time is not cooking time and does not count towards the 90 minutes. Unplug the cooker and let it cool before cleaning. Then go to step 7."
+    },
+    {
+      "step": 5,
+      "instruction": "Heavy pot: pack the logs snugly with all the seasonings and fresh water barely covering them. Bring to the boil, cover, and drop the heat until only a few bubbles break the surface. Keep it there for 90 to 120 minutes, turning the meat once halfway and topping up with boiling water whenever a piece comes clear of the liquid. Then go to step 7."
+    },
+    {
+      "step": 6,
+      "instruction": "Pressure cooker instead of the pot: check the valve and the seal as the manual directs. Load meat, seasonings and water inside both the minimum-liquid and the maximum-fill limits, splitting the batch if it will not fit. Cook at high pressure for 25 to 30 minutes counted from full pressure, then stop heating and let the pressure fall on its own. Never force the lid: open it away from you only once the indicator has dropped and the manual says it is safe to unlock."
+    },
+    {
+      "step": 7,
+      "instruction": "Check every figure in this note against the food-safety authority published where you live before you cook, because this note cites none. Probe the thickest part of the largest piece, clear of the pot and of any bone, and look for at least 75°C; if it reads lower, keep cooking and probe again. Braised shin passes 75°C long before it is tender, so this reading is a floor to clear rather than a sign that the meat is done."
+    },
+    {
+      "step": 8,
+      "instruction": "Test the texture separately from the temperature. A clean chopstick should pass through the thickest log with slight resistance and without tearing it apart. While the meat still feels rubbery, keep simmering it without pressure — in the pot, or in a saucepan if the rice cooker did the braising — in stretches of 10 minutes, testing again after each."
+    },
+    {
+      "step": 9,
+      "instruction": "Cool it deliberately rather than leaving the pot to stand. Lift the meat out, divide meat and liquid between small shallow containers, cool them in an ice-water bath and refrigerate them without waiting for room temperature. Probing a centre, this note aims to fall from 60°C to 21°C within 2 hours and from there to 5°C within a further 4 hours, and to discard the batch if either stage is missed. Cooling and storage requirements differ between countries, so confirm these with your local food-safety authority. Hold at or below 5°C, eat within 2 days of cooking or freeze it promptly, and never leave the braise out overnight."
+    },
+    {
+      "step": 10,
+      "instruction": "Chill until firm, ideally overnight, then slice across the grain 2 to 3 mm thick so the tendon reads as a pattern through each slice. The 1 kg batch spares 250 g for Mala Beef Shank Salad easily. The 500 g rice-cooker batch gives an estimated 300 to 350 g of cooked meat, not a weighed figure, so 250 g is nearly all of it: either let the salad be the meal, or take half and keep the rest of the braise."
+    }
+  ],
+  "yield_note": "6 servings from 1 kg. Estimated prep 15 minutes, then 90 to 120 minutes at a bare simmer or 25 to 30 minutes at high pressure. Heating, natural pressure release, cooling and chilling are all extra. Small rice cooker: 3 servings from 500 g, the same 90 to 120 minutes counted from a steady simmer, after roughly 20 to 30 minutes of heating and with no pressure option at all. The prep and heating figures are estimates, not measured times. Editorial measuring convention: tablespoon 20 mL; teaspoon 5 mL.",
+  "sources": [],
+  "source_state": "none-authored-here",
+  "provenance_note": "Written for this repository without outside sources. Quantities and times are untested starting points.",
+  "reviewed_at": "2026-12-14",
+  "record_version": "1.0.0",
+  "change_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "change": "Original beef shank cooking note.",
+      "supersedes": null
+    }
+  ],
+  "rights": {
+    "content_license": "Original practical notes authored for this repository; reusable under the repository's own terms once the owner sets them. No outside text, photograph or recipe page is reproduced.",
+    "license_review_state": "not-reviewed",
+    "image_rights_review_state": "no-images-in-record",
+    "images": []
+  },
+  "safety": {
+    "caveats": [
+      "Soy sauce contains soy and usually wheat. Read every label here, the spices and the sugar included, and check each for cross-contact warnings.",
+      "A rice cooker is neither a pressure cooker nor a slow cooker. Follow its manual for what may be cooked in it, for minimum liquid and fill limits, and for unplugging and cooling it before cleaning.",
+      "Separate raw meat and its utensils from ready-to-eat food. Wash hands and clean surfaces. Check cooling and storage against your local food-safety authority.",
+      "Not kitchen-tested or professionally reviewed for food safety."
+    ],
+    "review_state": "not-reviewed"
+  },
+  "dish_type": "main",
+  "tags": [
+    "beef",
+    "beef-shank",
+    "beef-shin",
+    "soy",
+    "practical-note"
+  ]
+}

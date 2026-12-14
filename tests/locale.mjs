@@ -70,8 +70,10 @@ const EXPECTED_PRACTICAL_IDS = [
   'wr-airfryer-garlic-lemon-salmon',
 ];
 const QUICK_AIR_FRYER = 'quick-air-fryer';
+const SHANK_IDS = ['wr-beef-shank-soy', 'wr-beef-shank-mala', 'wr-beef-shank-tomato'];
+const ALL_NOTE_IDS = [...EXPECTED_PRACTICAL_IDS, ...SHANK_IDS];
 const EXPECTED_ITEM_IDS = [
-  ...EXPECTED_SOURCED_IDS, ...EXPECTED_PRACTICAL_IDS, ...EXPECTED_FIXTURE_IDS,
+  ...EXPECTED_SOURCED_IDS, ...ALL_NOTE_IDS, ...EXPECTED_FIXTURE_IDS,
 ];
 // The published stories. Their bilingual behaviour differs from a record's by
 // design — the body is the same canonical text in both page sets, whether that
@@ -701,9 +703,9 @@ test('the per-locale data files are the same records with the same IDs', () => {
   }
   const classes = zh.items.map((i) => i.record_class);
   assert.equal(classes.filter((c) => c === 'sourced').length, 17);
-  assert.equal(classes.filter((c) => c === 'practical-note').length, 8);
+  assert.equal(classes.filter((c) => c === 'practical-note').length, 11);
   assert.equal(classes.filter((c) => c === 'fixture').length, 3);
-  assert.equal(zh.items.length, 28);
+  assert.equal(zh.items.length, 31);
   // The section travels into both data files, with untranslated membership.
   for (const data of [en, zh]) {
     assert.deepEqual(data.collection.sections.map((s) => s.section_id), [QUICK_AIR_FRYER]);
@@ -725,7 +727,7 @@ test('the zh translation repeats every number exactly, in sourced records and pr
   // someone, so it is checked field by field rather than by eye. The practical
   // notes are held to it for the same reason the sourced records are: nothing
   // about being written here rather than retrieved makes a drifted 75 safer.
-  for (const id of [...EXPECTED_SOURCED_IDS, ...EXPECTED_PRACTICAL_IDS]) {
+  for (const id of [...EXPECTED_SOURCED_IDS, ...ALL_NOTE_IDS]) {
     const item = baseItem(id);
     const { record } = localizeItem(item, loadOverlay('items', 'zh', id), 'zh');
     for (const [field, english, localized] of translatablePairs(item, record)) {
@@ -736,7 +738,7 @@ test('the zh translation repeats every number exactly, in sourced records and pr
 });
 
 test('the zh air-fryer notes stay Celsius-only and keep the poultry figure at 75°C', () => {
-  for (const id of EXPECTED_PRACTICAL_IDS) {
+  for (const id of ALL_NOTE_IDS) {
     const { record } = localizeItem(baseItem(id), loadOverlay('items', 'zh', id), 'zh');
     const text = JSON.stringify(record);
     assert.doesNotMatch(text, /°F|华氏/, `${id}: the zh overlay introduced a Fahrenheit figure`);
@@ -757,6 +759,195 @@ test('the zh air-fryer notes stay Celsius-only and keep the poultry figure at 75
   const zhFish = `${salmon.method.map((m) => m.instruction).join(' ')} ${salmon.safety.caveats.join(' ')}`;
   assert.deepEqual([...zhFish.matchAll(/(\d+)\s*°C/g)].map((m) => Number(m[1])), [180],
     'the zh fish note states a temperature the English record deliberately does not');
+});
+
+// ======================================= the beef shank notes, in both languages
+
+/**
+ * One record's reader-visible prose in one locale: the method a reader follows
+ * plus the caveats they are warned by. The shank checks below run over this
+ * rather than over the serialized record, so a promise moved from a step into a
+ * caveat still counts and a machine facet never does.
+ */
+const liveTextOf = (id, code) => {
+  const item = baseItem(id);
+  const record = code === 'en'
+    ? item
+    : localizeItem(item, loadOverlay('items', code, id), code).record;
+  return {
+    record,
+    steps: record.method.map((m) => m.instruction),
+    text: [record.summary, ...record.method.map((m) => m.instruction),
+      ...record.safety.caveats, record.yield_note].join(' '),
+  };
+};
+
+/** The first number in a quantity string: "80 mL and 15 mL" -> 80. */
+const firstNumber = (s) => Number(numbersIn(s)[0] !== undefined ? String(s).match(/\d+(?:[.,]\d+)?/)[0].replace(',', '.') : NaN);
+const quantityOf = (id, itemText) => baseItem(id).ingredients.find((g) => g.item === itemText).quantity;
+
+test('the beef shank notes keep their small rice cooker path usable, and say the same thing in both languages', () => {
+  // These three notes are the only records in the collection that offer a
+  // second appliance for the same dish, and the small non-pressure rice cooker
+  // is the path a beginner is most likely to get wrong. Each braise therefore
+  // has to carry, in BOTH languages and not merely in English: the manual as
+  // the gate on using the cooker at all, the load limits that decide whether
+  // 500 g fits, the ban on Keep Warm, timing counted from a simmer rather than
+  // from switch-on, a hob fallback for when the program ends early, and the
+  // unplug-and-cool line. A clause that survives in English and quietly drops
+  // out of the Chinese is exactly the failure this checks for.
+  const BRAISES = ['wr-beef-shank-soy', 'wr-beef-shank-tomato'];
+  const REQUIRED = [
+    ['the manual gates the appliance', /manual/, /说明书/],
+    ['the setting is named and non-pressure', /non-pressure soup or stew setting/, /非压力炖汤档/],
+    ['the minimum-liquid mark is stated', /minimum-liquid/, /最低液量/],
+    ['the soup fill line is stated', /soup fill line/, /炖汤最高水位线/],
+    ['Keep Warm is refused', /Keep Warm/, /保温/],
+    ['timing starts from a simmer, not from switch-on', /steadily/, /持续/],
+    ['switch-on is named as the wrong moment to start timing', /switch-on/, /通电/],
+    ['a hob fallback is offered', /saucepan/, /汤锅/],
+    ['the cooker is unplugged and cooled before cleaning', /unplug the cooker and let it cool before cleaning/i, /拔掉插头/],
+    ['the cooker is not sold as a pressure cooker', /neither a pressure cooker nor a slow cooker/, /不是高压锅/],
+  ];
+  for (const id of BRAISES) {
+    const en = liveTextOf(id, 'en');
+    const zh = liveTextOf(id, 'zh');
+    for (const [what, inEnglish, inChinese] of REQUIRED) {
+      assert.match(en.text, inEnglish, `${id} (en): ${what}`);
+      assert.match(zh.text, inChinese, `${id} (zh): ${what}`);
+    }
+
+    // The branch a reader is sent down must land on the probe step, in whatever
+    // position it ends up occupying. Both locales are parsed for their own
+    // jumps, so a renumbered method cannot leave one language pointing at the
+    // wrong step while the other is corrected.
+    for (const [locale, { steps }, jump] of [
+      ['en', en, /go to step (\d+)/g], ['zh', zh, /跳到第 (\d+) 步/g],
+    ]) {
+      const targets = steps.flatMap((s) => [...s.matchAll(jump)].map((m) => Number(m[1])));
+      assert.equal(targets.length, 2, `${id} (${locale}): expected both cooking branches to signpost the next step`);
+      for (const target of targets) {
+        const landing = steps[target - 1];
+        assert.ok(landing, `${id} (${locale}): step ${target} does not exist`);
+        assert.match(landing, /75/, `${id} (${locale}): the branch jumps past the probe step`);
+        assert.match(landing, locale === 'en' ? /food-safety authority/ : /食品安全机构/,
+          `${id} (${locale}): the branch lands somewhere that does not hand the reader to an authority`);
+      }
+    }
+
+    // 75°C is a floor to clear on the way to tender, not a doneness test. A
+    // beginner who stops at the reading gets rubbery shin, so both languages
+    // have to say which of the two it is.
+    assert.match(en.text, /floor to clear rather than a sign/, `${id} (en): 75°C reads as a doneness test`);
+    assert.match(zh.text, /只是必须跨过的下限/, `${id} (zh): 75°C reads as a doneness test`);
+
+    // The cooling schedule is this note's own conservative choice, not a rule
+    // it may attribute to anyone, because the record cites nobody.
+    assert.match(en.text, /this note aims to fall from 60°C to 21°C within 2 hours/, `${id} (en): the cooling schedule is asserted, not owned`);
+    assert.match(en.text, /differ between countries, so confirm these with your local food-safety authority/, `${id} (en): the cooling schedule names no authority to check`);
+    assert.match(zh.text, /本文的目标是从 60°C 降到 21°C 不超过 2 小时/, `${id} (zh): the cooling schedule is asserted, not owned`);
+    assert.match(zh.text, /并不相同，请向当地食品安全机构确认/, `${id} (zh): the cooling schedule names no authority to check`);
+  }
+});
+
+test('the beef shank small-batch arithmetic holds, and both languages carry the same figures', () => {
+  // The small-cooker batch is a scaled version of the pot batch, and a scaled
+  // quantity that drifts from its own ingredient list is the defect a reader
+  // cannot catch. Each figure is checked against the canonical ingredient row
+  // it was derived from, then required verbatim in both languages.
+  const soyStep1 = { en: baseItem('wr-beef-shank-soy').method[0].instruction, zh: liveTextOf('wr-beef-shank-soy', 'zh').steps[0] };
+  const HALVED = [
+    // [canonical row, full amount, halved amount, English text, Chinese text]
+    ['Thawed raw boneless beef shin', 1000, 500, '500 g beef shin', '牛腱 500 克'],
+    ['Light and dark soy sauces', 80, 40, '40 mL light soy', '生抽 40 毫升'],
+    ['Ginger and spring onion', 25, 12, '12 g ginger', '姜 12 克'],
+    ['Star anise, cassia and rock sugar', 2, 1, '1 star anise', '八角 1 颗'],
+  ];
+  for (const [row, full, half, inEnglish, inChinese] of HALVED) {
+    assert.ok(Math.abs(half - full / 2) <= 1, `wr-beef-shank-soy: ${row} halves to ${half}, not to about ${full / 2}`);
+    assert.ok(soyStep1.en.includes(inEnglish), `wr-beef-shank-soy (en): the halved batch does not state "${inEnglish}"`);
+    assert.ok(soyStep1.zh.includes(inChinese), `wr-beef-shank-soy (zh): the halved batch does not state "${inChinese}"`);
+  }
+  // The full row the halving derives from is the one on the record, not a
+  // remembered number.
+  assert.equal(firstNumber(quantityOf('wr-beef-shank-soy', 'Light and dark soy sauces')), 80);
+  assert.equal(firstNumber(quantityOf('wr-beef-shank-soy', 'Ginger and spring onion')), 25);
+  for (const text of [soyStep1.en, soyStep1.zh]) {
+    assert.ok(/7\.5/.test(text), 'the halved dark soy is not 7.5 in one language');
+    assert.ok(/600/.test(text), 'the halved water allowance is not 600 in one language');
+  }
+
+  // The tomato stew scales by 500/800, and its water is deliberately under the
+  // scaled share so the late tomatoes still fit. That exception is the kind of
+  // number a later editor "corrects" by accident, so both the figure and the
+  // reason it is low are pinned, in both languages.
+  const tomato = baseItem('wr-beef-shank-tomato');
+  const factor = 500 / firstNumber(quantityOf('wr-beef-shank-tomato', 'Thawed raw boneless beef shin'));
+  assert.equal(factor, 0.625);
+  const tomatoStep1 = { en: tomato.method[0].instruction, zh: liveTextOf('wr-beef-shank-tomato', 'zh').steps[0] };
+  for (const [full, scaled, inEnglish, inChinese] of [
+    [600, 375, '375 g tomatoes', '番茄 375 克'],
+    [150, 95, '95 g onion', '洋葱 95 克'],
+    [20, 12, '12 g tomato paste', '番茄膏 12 克'],
+    [5, 3, '3 g salt', '盐 3 克'],
+  ]) {
+    assert.ok(Math.abs(scaled - full * factor) <= 1.5, `wr-beef-shank-tomato: ${full} scales to ${scaled}, not to about ${full * factor}`);
+    assert.ok(tomatoStep1.en.includes(inEnglish), `wr-beef-shank-tomato (en): the scaled batch does not state "${inEnglish}"`);
+    assert.ok(tomatoStep1.zh.includes(inChinese), `wr-beef-shank-tomato (zh): the scaled batch does not state "${inChinese}"`);
+  }
+  const fullWater = firstNumber(quantityOf('wr-beef-shank-tomato', 'Hot water and salt'));
+  assert.equal(fullWater, 700);
+  assert.ok(400 < fullWater * factor, 'the small-cooker water is no longer below its scaled share, so the headroom note is wrong');
+  assert.match(tomatoStep1.en, /deliberately below a straight scaling of the 700 mL/, 'wr-beef-shank-tomato (en): the low water figure is unexplained');
+  assert.match(tomatoStep1.zh, /故意低于 700 毫升按比例折算的结果/, 'wr-beef-shank-tomato (zh): the low water figure is unexplained');
+
+  // The salad's halving is a halving of its own ingredient rows.
+  assert.equal(firstNumber(quantityOf('wr-beef-shank-mala', 'Chilled cooked soy-braised beef shank')) / 2, 125);
+  assert.equal(firstNumber(quantityOf('wr-beef-shank-mala', 'Cucumber')) / 2, 60);
+});
+
+test('the mala salad starts from chilled braised meat and sizes itself against the small-cooker batch', () => {
+  // The salad cooks nothing. Everything that makes it safe happened in the
+  // braise, and the one batch that cannot comfortably spare 250 g is the
+  // 500 g rice-cooker one — so the record has to start from stored meat and
+  // has to say what the small batch actually leaves, in both languages.
+  for (const [locale, needle] of [
+    ['en', {
+      chilled: /held at or below 5°C/, window: /cooked within the last 2 days/,
+      cooled: /cooled by that note's cooling step/, discard: /Discard it instead/,
+      smallBatch: /500 g rice-cooker batch/, estimate: /estimated 300 to 350 g of cooked meat, not a weighed figure/,
+      halve: /halve the salad to 125 g beef and 60 g cucumber/,
+    }],
+    ['zh', {
+      chilled: /保持在 5°C 或以下/, window: /卤好不超过 2 天/,
+      cooled: /降温步骤冷却/, discard: /就直接丢掉/,
+      smallBatch: /500 克电饭煲那批/, estimate: /熟肉估计只有 300 到 350 克——是估算，不是称出来的/,
+      halve: /牛肉 125 克、黄瓜 60 克/,
+    }],
+  ]) {
+    const { text } = liveTextOf('wr-beef-shank-mala', locale);
+    for (const [what, pattern] of Object.entries(needle)) {
+      assert.match(text, pattern, `wr-beef-shank-mala (${locale}): ${what} is missing`);
+    }
+    // Never reheated: every mention of reheating in this record is a refusal.
+    const mentions = locale === 'en'
+      ? [...text.matchAll(/(\w+)\s+reheat\w*/gi)].map((m) => m[1].toLowerCase())
+      : [...text.matchAll(/(.)复热/g)].map((m) => m[1]);
+    assert.ok(mentions.length >= 2, `wr-beef-shank-mala (${locale}): the record stopped saying it is never reheated`);
+    for (const word of mentions) {
+      assert.ok(locale === 'en' ? word === 'never' : '不会再绝'.includes(word),
+        `wr-beef-shank-mala (${locale}): reheating is mentioned as something other than a refusal ("${word}")`);
+    }
+  }
+
+  // The two records must agree about the small batch's cooked yield; a figure
+  // that drifts between them is how a reader ends up short of meat.
+  for (const [locale, estimate] of [['en', /300 to 350 g/], ['zh', /300 到 350 克/]]) {
+    for (const id of ['wr-beef-shank-soy', 'wr-beef-shank-mala']) {
+      assert.match(liveTextOf(id, locale).text, estimate,
+        `${id} (${locale}): the cooked-yield estimate for the 500 g batch is missing or has drifted`);
+    }
+  }
 });
 
 test('every sourced record carries a source, an attribution and one access date', () => {
@@ -805,7 +996,7 @@ test('each record is marked with its own class, in each locale', () => {
 
     for (const [cls, ids] of [
       ['sourced', EXPECTED_SOURCED_IDS],
-      ['practical-note', EXPECTED_PRACTICAL_IDS],
+      ['practical-note', ALL_NOTE_IDS],
       ['fixture', EXPECTED_FIXTURE_IDS],
     ]) {
       const others = Object.entries(marks).filter(([c]) => c !== cls).map(([, m]) => m);
@@ -1497,7 +1688,7 @@ const attrsOf = (tag) => Object.fromEntries([...tag.matchAll(/([\w-]+)="([^"]*)"
 /**
  * The generated gallery of one locale, reduced to what app.js reads: every
  * card's attributes and every category chip's. The client tests below run the
- * real script over the real 28 cards rather than over stand-ins.
+ * real script over the real 31 cards rather than over stand-ins.
  */
 function realGallery(code) {
   const html = read(localeBuild(), `${localeByCode(code).prefix}recipes/index.html`);
@@ -1514,11 +1705,11 @@ function realGallery(code) {
 const DESSERTS = [...DESSERT_BATCH_IDS].sort();
 
 test('the gallery leads with real category links: All, then every held dish type with its count', () => {
-  const expected = [['', 28], ['dessert', 4], ['main', 17], ['side', 2], ['snack', 2], ['staple', 2], ['soup', 1]];
+  const expected = [['', 31], ['dessert', 4], ['main', 19], ['side', 3], ['snack', 2], ['staple', 2], ['soup', 1]];
   const labels = {};
   for (const loc of LOCALES) {
     const { html, nav, chips, cards } = realGallery(loc.code);
-    assert.equal(cards.length, 28);
+    assert.equal(cards.length, 31);
     // Above the lens and the filter form, so it is the first browse a reader meets.
     assert.ok(html.indexOf('class="categories"') < html.indexOf('class="lens"'), `${loc.code}: categories are not first`);
     assert.ok(html.indexOf('class="categories"') < html.indexOf('data-filters'), `${loc.code}: categories follow the form`);
@@ -1563,7 +1754,7 @@ test('a locale overlay never carries or changes the canonical dish type', () => 
 test('the dessert chip narrows the real catalogue to the four desserts, in both locales', () => {
   for (const loc of LOCALES) {
     const page = runApp({ locale: loc.code, gallery: realGallery(loc.code), lens: false });
-    assert.equal(page.shown(), 28);
+    assert.equal(page.shown(), 31);
     assert.deepEqual(page.current(), ['']);
 
     const click = page.chip('dessert').fire('click');
@@ -1571,7 +1762,7 @@ test('the dessert chip narrows the real catalogue to the four desserts, in both 
     assert.deepEqual(page.shownIds(), DESSERTS, `${loc.code}: the dessert chip shows the wrong records`);
     assert.deepEqual(page.current(), ['dessert'], `${loc.code}: aria-current did not move to the chip`);
     assert.equal(page.location.search, '?category=dessert');
-    assert.equal(page.status.textContent, 'Showing 4 of 28 records.');
+    assert.equal(page.status.textContent, 'Showing 4 of 31 records.');
     assert.equal(page.reset.hidden, false, 'a category is a filter, so reset must be offered');
     const other = loc.code === 'en' ? 'zh' : 'en';
     assert.equal(page.href(other), `/${other === 'zh' ? 'zh/' : ''}recipes/?category=dessert`);
@@ -1581,7 +1772,7 @@ test('the dessert chip narrows the real catalogue to the four desserts, in both 
     assert.deepEqual(page.shownIds(), ['wr-fixture-griddle-flatbread', 'wr-fixture-rice-porridge']);
 
     page.chip('').fire('click');
-    assert.equal(page.shown(), 28);
+    assert.equal(page.shown(), 31);
     assert.equal(page.location.search, '');
     assert.deepEqual(page.current(), ['']);
   }
@@ -1622,7 +1813,7 @@ test('a category intersects search and every facet, and the empty state and rese
   assert.equal(page.activeFilters.textContent, 'Current filters: Dish type: Desserts · q: salmon.');
 
   page.inlineReset.fire('click');
-  assert.equal(page.shown(), 28, 'the empty-state reset must clear the category too');
+  assert.equal(page.shown(), 31, 'the empty-state reset must clear the category too');
   assert.equal(page.location.search, '');
   assert.deepEqual(page.current(), ['']);
   assert.equal(page.search.focused, true);
@@ -1634,7 +1825,7 @@ test('a category intersects search and every facet, and the empty state and rese
   assert.equal(page.shown(), 2);
   assert.equal(page.location.search, '?category=main&q=salmon&class=practical-note');
   page.reset.fire('click');
-  assert.equal(page.shown(), 28);
+  assert.equal(page.shown(), 31);
   assert.equal(page.location.search, '');
   assert.deepEqual(page.current(), ['']);
 });
@@ -1685,7 +1876,7 @@ test('a modified, non-primary or already-claimed click on a chip or lens is left
     const lens = page.lensLink.fire('click', init);
     if (!init.defaultPrevented) assert.equal(lens.defaultPrevented, false, `${name}: the lens click was hijacked`);
 
-    assert.equal(page.shown(), 28, `${name}: the catalogue was filtered in place`);
+    assert.equal(page.shown(), 31, `${name}: the catalogue was filtered in place`);
     assert.deepEqual(page.current(), [''], `${name}: aria-current moved`);
     assert.equal(page.lensLink.getAttribute('aria-current'), null, `${name}: the lens was marked`);
     assert.equal(page.location.search, '', `${name}: the query was rewritten`);
@@ -1713,7 +1904,7 @@ test('back and forward restore the filter view and the switch from the restored 
     assert.deepEqual(page.shownIds(), DESSERTS, `${base}: the restored category was not applied`);
     assert.deepEqual(page.current(), ['dessert']);
     assert.equal(page.search.value, '', `${base}: the search from the newer entry survived`);
-    assert.equal(page.status.textContent, 'Showing 4 of 28 records.');
+    assert.equal(page.status.textContent, 'Showing 4 of 31 records.');
     assert.equal(page.location.search, '?category=dessert');
     assert.equal(page.location.hash, '#catalogue');
     assert.equal(page.href('en'), `${base}recipes/?category=dessert#catalogue`);
@@ -1721,7 +1912,7 @@ test('back and forward restore the filter view and the switch from the restored 
     // Forward to an unfiltered entry clears every filter, and an unknown
     // category restored from history is dropped exactly as on load.
     page.traverse(`${base}zh/recipes/?category=pudding#main`);
-    assert.equal(page.shown(), 28);
+    assert.equal(page.shown(), 31);
     assert.deepEqual(page.current(), ['']);
     assert.equal(page.reset.hidden, true);
     assert.equal(page.location.search, '');

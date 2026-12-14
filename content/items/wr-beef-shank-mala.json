@@ -1,0 +1,102 @@
+{
+  "schema_version": "library.item/1.0.0",
+  "item_id": "wr-beef-shank-mala",
+  "collection_id": "world-recipes",
+  "record_class": "practical-note",
+  "publication_ready": false,
+  "record_notice": "ORIGINAL PRACTICAL NOTE. No outside sources. Not cooked or tested here. No professional food-safety review. Not publication-ready.",
+  "name": {
+    "primary": "Mala Beef Shank Salad",
+    "alt": [
+      "凉拌麻辣牛腱"
+    ]
+  },
+  "region": {
+    "label": "Unattributed",
+    "cuisine_label": "Chinese home cooking",
+    "label_basis": "editorial-facet"
+  },
+  "summary": "Built on chilled Soy-Braised Beef Shank, from either the pot batch or the 500 g small rice cooker batch. Weigh the chilled cooked meat, not the raw weight it came from, and taste before adding soy sauce.",
+  "variants": [],
+  "ingredients": [
+    {
+      "item": "Chilled cooked soy-braised beef shank",
+      "quantity": "250 g"
+    },
+    {
+      "item": "Cucumber",
+      "quantity": "120 g"
+    },
+    {
+      "item": "Black vinegar and light soy sauce",
+      "quantity": "15 mL and up to 5 mL"
+    },
+    {
+      "item": "Chilli oil and ground Sichuan pepper",
+      "quantity": "10 mL and 0.5 g"
+    },
+    {
+      "item": "Minced garlic and sugar",
+      "quantity": "5 g and 2 g"
+    }
+  ],
+  "method": [
+    {
+      "step": 1,
+      "instruction": "Nothing here is cooked, so the meat has to arrive safe. Start only from Soy-Braised Beef Shank that was cooled by that note's cooling step, has been held at or below 5°C since, and was cooked within the last 2 days. Discard it instead if it cooled slowly, sat warm, was left out, or cannot be accounted for — this dish is never reheated, so there is no later step that would fix it."
+    },
+    {
+      "step": 2,
+      "instruction": "Either braise feeds this, but the two batches leave very different amounts behind. The 1 kg pot or pressure batch spares 250 g easily. The 500 g rice-cooker batch gives an estimated 300 to 350 g of cooked meat, not a weighed figure, so taking 250 g leaves roughly one serving of braise: halve the salad to 125 g beef and 60 g cucumber, with half of every dressing amount, if you would rather keep some back."
+    },
+    {
+      "step": 3,
+      "instruction": "Wash the cucumber, dry it and shred it. Stir the sugar into the black vinegar until it dissolves, then mix in the garlic, the chilli oil and the ground Sichuan pepper."
+    },
+    {
+      "step": 4,
+      "instruction": "On a clean board that has not held raw meat, slice the cold beef across the grain about 2 mm thick — thinner than the 2 to 3 mm the braise note cuts for eating hot. If it was already sliced there, use those slices as they are rather than cutting them again."
+    },
+    {
+      "step": 5,
+      "instruction": "Toss the beef through the dressing, taste it, and only then add the light soy sauce a little at a time: the braise is already salty, and the full 5 mL may be more than it needs. Fold the cucumber in last so it stays crisp. Serve straight away, keep the plate off a warm surface and out of the sun, and throw away dressed leftovers rather than returning them to the fridge."
+    }
+  ],
+  "yield_note": "2 servings, about 10 minutes of assembly, not counting the braise, its cooling or its chilling. The assembly time is an estimate, not a measured one. Editorial measuring convention: tablespoon 20 mL; teaspoon 5 mL.",
+  "sources": [],
+  "source_state": "none-authored-here",
+  "provenance_note": "Written for this repository without outside sources. Quantities and times are untested starting points.",
+  "reviewed_at": "2026-12-14",
+  "record_version": "1.0.0",
+  "change_history": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-14",
+      "change": "Original beef shank cooking note.",
+      "supersedes": null
+    }
+  ],
+  "rights": {
+    "content_license": "Original practical notes authored for this repository; reusable under the repository's own terms once the owner sets them. No outside text, photograph or recipe page is reproduced.",
+    "license_review_state": "not-reviewed",
+    "image_rights_review_state": "no-images-in-record",
+    "images": []
+  },
+  "safety": {
+    "caveats": [
+      "Check the braise, the black vinegar and the chilli oil for soy, wheat, sesame and peanut, and read each label for cross-contact warnings.",
+      "This dish is served cold and never reheated, so its safety rests entirely on how the braise was cooled and stored. Confirm cooling and storage requirements with your local food-safety authority.",
+      "Separate raw meat and its utensils from ready-to-eat food. Wash hands and clean surfaces.",
+      "Not kitchen-tested or professionally reviewed for food safety."
+    ],
+    "review_state": "not-reviewed"
+  },
+  "dish_type": "side",
+  "tags": [
+    "beef",
+    "beef-shank",
+    "beef-shin",
+    "mala",
+    "practical-note"
+  ]
+}

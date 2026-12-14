@@ -87,10 +87,12 @@ const EXPECTED_PRACTICAL_IDS = [
   'wr-airfryer-garlic-lemon-salmon',
 ];
 const QUICK_AIR_FRYER = 'quick-air-fryer';
+const SHANK_IDS = ['wr-beef-shank-soy', 'wr-beef-shank-mala', 'wr-beef-shank-tomato'];
+const ALL_NOTE_IDS = [...EXPECTED_PRACTICAL_IDS, ...SHANK_IDS];
 const EXPECTED_ITEM_IDS = [
-  ...EXPECTED_FIXTURE_IDS, ...EXPECTED_SOURCED_IDS, ...EXPECTED_PRACTICAL_IDS,
+  ...EXPECTED_FIXTURE_IDS, ...EXPECTED_SOURCED_IDS, ...ALL_NOTE_IDS,
 ].sort();
-const TOTAL_RECORDS = 28;
+const TOTAL_RECORDS = 31;
 
 // The story shelf is a second content type, not an eighteenth recipe. Its
 // census lives in tests/stories.mjs; this file only needs to know which routes
@@ -149,19 +151,19 @@ test('every content record validates against its schema and the cross-record rul
   assert.deepEqual(errors, [], `content validation reported problems:\n  - ${errors.join('\n  - ')}`);
 });
 
-test('the repository holds twenty-eight records in one collection: seventeen sourced, eight practical notes, three fixtures', () => {
+test('the repository holds thirty-one records in one collection: seventeen sourced, eleven practical notes, three fixtures', () => {
   const { items, collections } = loadContent();
   assert.equal(items.length, TOTAL_RECORDS);
   assert.equal(collections.length, 1);
   const idsOfClass = (cls) => items.filter((i) => i.record_class === cls).map((i) => i.item_id).sort();
   assert.deepEqual(idsOfClass('fixture'), EXPECTED_FIXTURE_IDS);
   assert.deepEqual(idsOfClass('sourced'), EXPECTED_SOURCED_IDS);
-  assert.deepEqual(idsOfClass('practical-note'), [...EXPECTED_PRACTICAL_IDS].sort());
+  assert.deepEqual(idsOfClass('practical-note'), [...ALL_NOTE_IDS].sort());
   // No fourth class slipped in: the three lists account for every record.
   assert.deepEqual(items.map((i) => i.item_id).sort(), EXPECTED_ITEM_IDS);
   assert.deepEqual([...collections[0].item_ids].sort(), EXPECTED_ITEM_IDS);
   assert.equal(
-    EXPECTED_SOURCED_IDS.length + EXPECTED_PRACTICAL_IDS.length + EXPECTED_FIXTURE_IDS.length,
+    EXPECTED_SOURCED_IDS.length + ALL_NOTE_IDS.length + EXPECTED_FIXTURE_IDS.length,
     TOTAL_RECORDS);
 });
 
@@ -189,7 +191,8 @@ test('the existing sourced and fixture records are untouched by the air-fryer ad
     'the dessert batch does not follow the lamb oven batch');
   assert.deepEqual(order.slice(17, 25), EXPECTED_PRACTICAL_IDS,
     'the Quick Air-Fryer records are not in manifest order between the sourced set and the fixtures');
-  assert.deepEqual(order.slice(25), EXPECTED_FIXTURE_IDS,
+  assert.deepEqual(order.slice(25, 28), SHANK_IDS);
+  assert.deepEqual(order.slice(28), EXPECTED_FIXTURE_IDS,
     'the fixtures no longer close the manifest');
 
   for (const id of EXPECTED_SOURCED_IDS) {
@@ -221,7 +224,7 @@ test('the fixture gates still hold: no fixture has grown a source or a review', 
 test('the practical-note gate holds: original notes cite nothing and claim nothing', () => {
   const { items } = loadContent();
   const notes = items.filter((i) => i.record_class === 'practical-note');
-  assert.equal(notes.length, 8);
+  assert.equal(notes.length, 11);
 
   for (const item of notes) {
     const where = item.item_id;
@@ -252,7 +255,8 @@ test('the practical-note gate holds: original notes cite nothing and claim nothi
     assert.doesNotMatch(allText, /°F|Fahrenheit/i, `${where}: this section is Celsius-only`);
     assert.match(allText, /°C/, `${where}: no Celsius temperature anywhere in the record`);
 
-    assert.ok(item.tags.includes('air-fryer'), `${where}: not tagged air-fryer`);
+    const tag = SHANK_IDS.includes(where) ? 'beef-shank' : 'air-fryer';
+    assert.ok(item.tags.includes(tag), `${where}: not tagged ${tag}`);
     assert.ok(item.tags.includes('practical-note'), `${where}: not tagged practical-note`);
   }
 });
@@ -567,13 +571,16 @@ const EXPECTED_DISH_TYPE = {
   'wr-airfryer-bean-cheese-quesadilla': 'snack',
   'wr-airfryer-frozen-veg-dumplings': 'snack',
   'wr-airfryer-garlic-lemon-salmon': 'main',
+  'wr-beef-shank-soy': 'main',
+  'wr-beef-shank-mala': 'side',
+  'wr-beef-shank-tomato': 'main',
   'wr-fixture-griddle-flatbread': 'staple',
   'wr-fixture-rice-porridge': 'staple',
   'wr-fixture-simmered-bean-soup': 'soup',
 };
 const itemSchema = () => JSON.parse(readFileSync(path.join(repoRoot, 'content', 'schema', 'library-item.schema.json'), 'utf8'));
 
-test('every one of the twenty-eight records carries exactly its one primary dish type', () => {
+test('every one of the thirty-one records carries exactly its one primary dish type', () => {
   const { items } = loadContent();
   assert.deepEqual(Object.keys(EXPECTED_DISH_TYPE).sort(), EXPECTED_ITEM_IDS);
   for (const item of items) {
@@ -581,7 +588,7 @@ test('every one of the twenty-eight records carries exactly its one primary dish
   }
   const count = (type) => items.filter((i) => i.dish_type === type).length;
   assert.deepEqual(CATEGORY_ORDER.map((type) => [type, count(type)]), [
-    ['dessert', 4], ['main', 17], ['side', 2], ['snack', 2], ['staple', 2], ['soup', 1],
+    ['dessert', 4], ['main', 19], ['side', 3], ['snack', 2], ['staple', 2], ['soup', 1],
   ]);
   // Desserts are exactly today's four, whatever else a dessert record is
   // tagged with; the yoghurt cups stay a dessert.
@@ -1111,7 +1118,7 @@ test('the published data file is presentation-free content and nothing else', ()
   assert.equal(data.collection.collection_id, 'world-recipes');
   assert.deepEqual(data.items.map((i) => i.item_id), data.collection.item_ids);
   assert.equal(data.items.filter((i) => i.record_class === 'sourced').length, 17);
-  assert.equal(data.items.filter((i) => i.record_class === 'practical-note').length, 8);
+  assert.equal(data.items.filter((i) => i.record_class === 'practical-note').length, 11);
   assert.equal(data.items.filter((i) => i.record_class === 'fixture').length, 3);
   for (const item of data.items) assert.equal(item.publication_ready, false);
   // The section travels with the manifest, so a consumer of the data file can

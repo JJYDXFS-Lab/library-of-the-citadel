@@ -3,13 +3,13 @@
   "collection_id": "world-recipes",
   "record_class": "fixture",
   "publication_ready": false,
-  "record_notice": "This collection contains seventeen sourced recipes, eight original practical notes for a small air fryer, and three fixtures. The sourced recipes summarize cooking facts from the pages they cite. The practical notes were written for this project without outside sources; their cooking guidance has not been independently verified. The fixtures are demonstration records for testing the site, not researched recipes. Each record identifies its type. Nothing in the collection has been kitchen-tested here or given a professional food-safety review.",
+  "record_notice": "This collection contains seventeen sourced recipes, eleven original practical notes on air frying and beef shank, and three fixtures. The sourced recipes summarize cooking facts from the pages they cite. The practical notes were written for this project without outside sources; their cooking guidance has not been independently verified. The fixtures are demonstration records for testing the site, not researched recipes. Each record identifies its type. Nothing in the collection has been kitchen-tested here or given a professional food-safety review.",
   "title": {
     "primary": "World Recipes",
     "alt": ["世界食谱"]
   },
   "description": "The Library's first themed collection brings together recipes with notes on regional variations, sources, revisions and rights.",
-  "scope_note": "Contains twenty-eight records: seventeen sourced recipes, eight original practical notes and three fixtures. The sourced recipes include thirteen beginner oven recipes and four small-batch beginner desserts. They cite recipe pages for quantities, temperatures and timings, and identify food-safety authorities for safety thresholds. Source limitations and pending checks are noted in the individual records. These recipes have not been kitchen-tested here and are not publication-ready. The Quick Air-Fryer practical notes were written for this project without outside sources and have not been independently verified. Follow the appliance manual and product instructions; where a note refers to local food-safety guidance, confirm the applicable requirements before cooking, transport or holding. The fixtures are demonstration records used to test the site's pages, search and region filter. No record includes an image, an authenticity claim or a cooking-test result.",
+  "scope_note": "Contains thirty-one records: seventeen sourced recipes, eleven original practical notes and three fixtures. The sourced recipes include thirteen beginner oven recipes and four small-batch beginner desserts. They cite recipe pages for quantities, temperatures and timings, and identify food-safety authorities for safety thresholds. Source limitations and pending checks are noted in the individual records. These recipes have not been kitchen-tested here and are not publication-ready. The air-fryer and beef shank practical notes were written for this project without outside sources and have not been independently verified. Follow the appliance manual and product instructions; where a note refers to local food-safety guidance, confirm the applicable requirements before cooking, transport or holding. The fixtures are demonstration records used to test the site's pages, search and region filter. No record includes an image, an authenticity claim or a cooking-test result.",
   "item_ids": [
     "wr-oven-lamb-kofta-traybake",
     "wr-oven-lamb-potato-bake",
@@ -36,6 +36,9 @@
     "wr-airfryer-bean-cheese-quesadilla",
     "wr-airfryer-frozen-veg-dumplings",
     "wr-airfryer-garlic-lemon-salmon",
+    "wr-beef-shank-soy",
+    "wr-beef-shank-mala",
+    "wr-beef-shank-tomato",
     "wr-fixture-griddle-flatbread",
     "wr-fixture-rice-porridge",
     "wr-fixture-simmered-bean-soup"
@@ -57,9 +60,15 @@
       ]
     }
   ],
-  "reviewed_at": "2026-10-10",
-  "record_version": "1.8.0",
+  "reviewed_at": "2026-12-14",
+  "record_version": "1.9.0",
   "change_history": [
+    {
+      "version": "1.9.0",
+      "date": "2026-12-14",
+      "change": "Added three original beef shank notes, placed after the Quick Air-Fryer section and before the fixtures: a soy braise, a cold mala salad built on it, and a tomato stew. Both braises carry a small non-pressure rice cooker alternative at 500 g alongside the full pot batch, with its own quantities, fill and load limits, timing counted from a steady simmer, and a saucepan fallback. They cite nothing, have not been kitchen-tested here and have had no professional food-safety review. The section, every existing record, and the fixtures are unchanged, and the beef shank notes are not section members.",
+      "supersedes": "1.8.0"
+    },
     {
       "version": "1.8.0",
       "date": "2026-10-10",
